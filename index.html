@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>하모니 패밀리 | 가족이 함께 만드는 화목한 내일</title>
+  <meta name="description" content="우리 가족의 화목함을 더해줄 소통 방법, 재미있는 일일 미션, 서로를 향한 감사 보드, 그리고 맞춤형 솔루션까지 함께 만나보세요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating background blobs -->
+  <div class="blob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Harmony<span>Family</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#test">화목도 자가진단</a></li>
+        <li><a href="#missions">일일 미션</a></li>
+        <li><a href="#gratitude">감사 한마디</a></li>
+        <li><a href="#tips">화목 꿀팁</a></li>
+        <li><a href="#generator">활동 추천기</a></li>
+      </ul>
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="section-tag">Happy Family Guide</span>
+        <h1>가장 따뜻한 안식처,<br><span>화목한 가정</span>을 만드는 작은 실천</h1>
+        <p>서로를 이해하고 아끼는 마음에서부터 시작됩니다. 자가진단을 통해 우리 가족의 소통 점수를 확인하고, 재미있는 미션과 감사 표현으로 매일 더 가까워지는 가정을 만들어보세요.</p>
+        <div class="hero-cta">
+          <a href="#test" class="btn btn-primary" id="cta-test">자가진단 시작하기</a>
+          <a href="#missions" class="btn btn-secondary" id="cta-missions">일일 미션 수행하기</a>
+        </div>
+      </div>
+      <div class="hero-ill">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="#E8A0A0" style="background: rgba(232, 160, 160, 0.15); padding: 8px; border-radius: 50%;">
+              <path d="M12 2L1 21h22L12 2zm0 4l7.53 13H4.47L12 6z"/>
+              <circle cx="12" cy="16" r="1" fill="#E8A0A0"/>
+              <path d="M11 10h2v4h-2z" fill="#E8A0A0"/>
+            </svg>
+            <div>
+              <h3>오늘의 한마디</h3>
+              <p>화목은 대화에서 싹틉니다</p>
+            </div>
+          </div>
+          <div class="quote-box" id="daily-quote">
+            "가장 가까운 사람일수록 존댓말을 하듯 존중하고, 상냥한 어조로 말하는 것이 중요합니다."
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-val" id="stat-missions-count">0</div>
+              <div class="stat-lbl">실천한 일일 미션</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-cards-count">0</div>
+              <div class="stat-lbl">누적 감사 카드</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Harmony Test Section -->
+  <section id="test">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Assessment</span>
+        <h2>가족 화목도 자가진단</h2>
+        <p>다섯 가지 문항을 통해 현재 우리 가족의 소통 방식과 화목도를 객관적으로 진단해 보세요.</p>
+      </div>
+
+      <div class="quiz-box glass-panel" id="quiz-container">
+        <!-- Progress -->
+        <div class="progress-container">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quiz-progress"></div>
+          </div>
+          <div class="progress-text" id="quiz-progress-text">1 / 5</div>
+        </div>
+
+        <!-- Quiz Questions -->
+        <div class="quiz-questions" id="quiz-questions-wrapper">
+          <!-- Question 1 -->
+          <div class="question-card active" data-index="0" data-category="communication">
+            <h3>Q1. 우리 가족은 하루에 진심이 담긴 대화를 나누는 시간이 얼마나 되나요?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-score="4"><span>A. 30분 이상 깊이 있는 소통을 나눈다.</span> <span>✨</span></button>
+              <button class="quiz-option" data-score="3"><span>B. 10~20분 내외로 일상적인 대화만 나눈다.</span> <span>💬</span></button>
+              <button class="quiz-option" data-score="2"><span>C. 식사 시간이나 용무가 있을 때만 잠깐 대화한다.</span> <span>🍽️</span></button>
+              <button class="quiz-option" data-score="1"><span>D. 거의 대화가 없거나, 각자 방에서 생활한다.</span> <span>🚪</span></button>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="question-card" data-index="1" data-category="respect">
+            <h3>Q2. 다른 가족 구성원의 의견이나 생각에 대해 얼마나 공감하고 경청하나요?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-score="4"><span>A. 나와 달라도 먼저 인정하고 귀 기울여 듣는다.</span> <span>👂</span></button>
+              <button class="quiz-option" data-score="3"><span>B. 듣기는 하지만, 속으로는 내 생각을 고집할 때가 많다.</span> <span>🤔</span></button>
+              <button class="quiz-option" data-score="2"><span>C. 상대방 말을 끊거나 내 의견을 더 강하게 어필한다.</span> <span>🗣️</span></button>
+              <button class="quiz-option" data-score="1"><span>D. 상대방의 의견에 별로 관심이 없다.</span> <span>🤐</span></button>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="question-card" data-index="2" data-category="time">
+            <h3>Q3. 최근 1주일간 가족이 다 함께 모여 식사하거나 여가를 보낸 횟수는?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-score="4"><span>A. 4회 이상, 즐거운 시간을 함께 보냈다.</span> <span>🥳</span></button>
+              <button class="quiz-option" data-score="3"><span>B. 2~3회 정도 함께 모였다.</span> <span>👥</span></button>
+              <button class="quiz-option" data-score="2"><span>C. 1회 이하, 시간 맞추기가 어렵다.</span> <span>⏰</span></button>
+              <button class="quiz-option" data-score="1"><span>D. 거의 없거나 모여도 각자 폰만 본다.</span> <span>📱</span></button>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="question-card" data-index="3" data-category="expression">
+            <h3>Q4. 고마움이나 미안함, 사랑의 표현을 얼마나 자주 표현하나요?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-score="4"><span>A. 매일 말이나 행동(포옹 등)으로 적극 표현한다.</span> <span>❤️</span></button>
+              <button class="quiz-option" data-score="3"><span>B. 쑥스럽지만 일주일에 몇 번은 감사의 표현을 한다.</span> <span>☺️</span></button>
+              <button class="quiz-option" data-score="2"><span>C. 생각은 하지만 말로 표현하기는 정말 어색하다.</span> <span>👀</span></button>
+              <button class="quiz-option" data-score="1"><span>D. 굳이 표현해야 하는지 필요성을 잘 모르겠다.</span> <span>🤷</span></button>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="question-card" data-index="4" data-category="conflict">
+            <h3>Q5. 가족 간 의견 충돌이나 갈등이 생겼을 때 어떻게 해결하나요?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-score="4"><span>A. 대화를 통해 서로 타협점을 찾고 풀어나간다.</span> <span>🤝</span></button>
+              <button class="quiz-option" data-score="3"><span>B. 화가 풀릴 때까지 시간을 둔 후 나중에 조용히 대화한다.</span> <span>⏳</span></button>
+              <button class="quiz-option" data-score="2"><span>C. 화를 내거나 소리를 높여 내 주장만 한다.</span> <span>⚡</span></button>
+              <button class="quiz-option" data-score="1"><span>D. 문제를 회피하고 서로 말을 하지 않는 냉전이 이어진다.</span> <span>🧊</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Footer buttons -->
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" id="quiz-prev-btn" disabled>이전</button>
+          <button class="btn btn-primary" id="quiz-next-btn" disabled>다음 단계</button>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div class="quiz-result" id="quiz-result">
+          <div class="result-score" id="result-score-val">0 / 100</div>
+          <h3 class="result-title" id="result-title-txt">우리 가족의 화목도는?</h3>
+          <p class="result-desc" id="result-desc-txt">결과를 계산하는 중입니다...</p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="quiz-restart-btn">다시 테스트하기</button>
+            <a href="#tips" class="btn btn-secondary" id="quiz-goto-tips">맞춤 꿀팁 보러가기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Missions Section -->
+  <section id="missions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Daily Practice</span>
+        <h2>오늘의 화목 미션</h2>
+        <p>매일 가족과 소중한 기억을 더해갈 수 있는 간단하지만 강력한 미션들입니다. 오늘 하나씩 도전해 보세요!</p>
+      </div>
+
+      <!-- Missions Grid -->
+      <div class="missions-grid" id="missions-container">
+        <!-- Mission Card 1 -->
+        <div class="mission-card" data-id="m1">
+          <div class="mission-header">
+            <span class="mission-cat">소통</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>칭찬 한마디 건네기</h3>
+          <p>가족의 고마운 점이나 어울리는 헤어스타일, 멋진 미소 등 사소한 칭찬 한 가지를 표현해 보세요.</p>
+        </div>
+        <!-- Mission Card 2 -->
+        <div class="mission-card" data-id="m2">
+          <div class="mission-header">
+            <span class="mission-cat">시간 공유</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>식사 시간 휴대폰 보지 않기</h3>
+          <p>식탁 위에 휴대폰은 잠시 치워두고, 가족의 눈을 바라보며 음식 맛과 하루의 기분에 관해 이야기를 나눠보세요.</p>
+        </div>
+        <!-- Mission Card 3 -->
+        <div class="mission-card" data-id="m3">
+          <div class="mission-header">
+            <span class="mission-cat">존중/공감</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>오늘 기분이 어땠는지 묻기</h3>
+          <p>"오늘 하루 힘들지는 않았어?" "오늘 무슨 즐거운 일 있었어?" 하고 물어보고 2분 동안 말없이 경청하기.</p>
+        </div>
+        <!-- Mission Card 4 -->
+        <div class="mission-card" data-id="m4">
+          <div class="mission-header">
+            <span class="mission-cat">사랑 표현</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>외출/귀가 시 안아주기</h3>
+          <p>가족이 외출할 때나 피곤하게 귀가했을 때 따뜻한 포옹과 함께 반겨주는 마음을 실천해 보세요.</p>
+        </div>
+        <!-- Mission Card 5 -->
+        <div class="mission-card" data-id="m5">
+          <div class="mission-header">
+            <span class="mission-cat">소통</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>가족에게 고마운 점 문자 보내기</h3>
+          <p>평소 쑥스러워 하지 못했던 말, "늘 든든하게 곁에 있어 줘서 고마워"와 같은 문자를 하나 보내보세요.</p>
+        </div>
+        <!-- Mission Card 6 -->
+        <div class="mission-card" data-id="m6">
+          <div class="mission-header">
+            <span class="mission-cat">소소한 재미</span>
+            <button class="mission-status" aria-label="미션 완료 토글">⬜</button>
+          </div>
+          <h3>함께 스트레칭/산책 10분</h3>
+          <p>지친 몸을 함께 풀며 가볍게 동네 한 바퀴를 돌거나, 마당이나 거실에서 함께 스트레칭을 해봅시다.</p>
+        </div>
+      </div>
+
+      <!-- Mission Progress Banner -->
+      <div class="mission-progress-banner">
+        <div class="progress-banner-text">
+          <h4 id="mission-progress-title">우리 가족의 실천력</h4>
+          <p id="mission-progress-subtitle">미션을 달성하여 화목도를 높여보세요!</p>
+        </div>
+        <div class="btn btn-secondary" style="pointer-events: none;" id="mission-ratio">0 / 6 완료</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gratitude Board Section -->
+  <section id="gratitude">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Gratitude Board</span>
+        <h2>가족 감사 보드</h2>
+        <p>가까운 사이일수록 감사는 듬뿍 표현해야 합니다. 가족에게 느끼는 고마움을 따뜻한 한마디로 남겨보세요.</p>
+      </div>
+
+      <div class="gratitude-area">
+        <!-- Card Writer -->
+        <div class="gratitude-form">
+          <h3>메시지 남기기</h3>
+          <form id="gratitude-form-el" onsubmit="return false;">
+            <div class="form-group">
+              <label for="board-author">남기는 사람 (이름/관계)</label>
+              <input type="text" id="board-author" placeholder="예: 첫째, 아빠, 딸" required maxlength="10">
+            </div>
+            <div class="form-group">
+              <label for="board-content">마음 전하기</label>
+              <textarea id="board-content" rows="4" placeholder="가족에게 전하고 싶은 감사와 따뜻한 한마디를 적어보세요." required maxlength="60"></textarea>
+            </div>
+            <div class="form-group">
+              <label>카드 색상 선택</label>
+              <div class="card-color-picker" id="color-picker">
+                <div class="color-option color-1 selected" data-color="#FFF3CD"></div>
+                <div class="color-option color-2" data-color="#F8D7DA"></div>
+                <div class="color-option color-3" data-color="#D1E7DD"></div>
+                <div class="color-option color-4" data-color="#CFE2FF"></div>
+                <div class="color-option color-5" data-color="#E2D9F3"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="btn-add-card">보드에 붙이기</button>
+          </form>
+        </div>
+
+        <!-- Note Board -->
+        <div class="gratitude-board" id="board-wrapper">
+          <!-- Dynamically inserted sticky notes -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Explorer Section -->
+  <section id="tips">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Family Secrets</span>
+        <h2>행복한 가족을 위한 꿀팁</h2>
+        <p>각 카테고리별로 전문가들이 권장하는 가족 대화법 및 소통 방법을 확인하고 바로 실행에 옮겨보세요.</p>
+      </div>
+
+      <div class="tips-container">
+        <!-- Categories Tab -->
+        <div class="tips-categories">
+          <button class="category-tab active" data-category="all">전체보기</button>
+          <button class="category-tab" data-category="talk">공감 대화법</button>
+          <button class="category-tab" data-category="time">시간 관리</button>
+          <button class="category-tab" data-category="respect">상호 존중</button>
+          <button class="category-tab" data-category="resolve">갈등 극복</button>
+        </div>
+
+        <!-- Tips Cards Grid -->
+        <div class="tips-grid" id="tips-grid-el">
+          <!-- Tip Card 1 -->
+          <div class="tip-card active" data-cat="talk">
+            <div class="tip-icon">💬</div>
+            <h3>'나-화법(I-Message)' 사용하기</h3>
+            <p>"너는 맨날 폰만 하더라" 대신 "네가 폰만 하니까 아빠는 대화하고 싶어도 기회가 없어서 섭섭하네"처럼 내 마음을 주어로 표현해보세요.</p>
+            <button class="tip-detail-btn" data-tip-id="tip1">자세히 보기 &rarr;</button>
+          </div>
+
+          <!-- Tip Card 2 -->
+          <div class="tip-card active" data-cat="talk">
+            <div class="tip-icon">✨</div>
+            <h3>하루 10분 '적극적 경청'</h3>
+            <p>이야기를 들을 때 중간에 끊거나 해결책을 제시하려 하지 말고, 고개를 끄덕이며 "그랬구나, 힘들었겠네" 하고 공감해주세요.</p>
+            <button class="tip-detail-btn" data-tip-id="tip2">자세히 보기 &rarr;</button>
+          </div>
+
+          <!-- Tip Card 3 -->
+          <div class="tip-card active" data-cat="time">
+            <div class="tip-icon">🗓️</div>
+            <h3>가족만의 특별한 이벤트 만들기</h3>
+            <p>매주 금요일 밤 보드게임 하기, 월 1회 가족 캠핑 가기 등 소소하더라도 고정적인 패밀리 아워를 미리 달력에 표시해두세요.</p>
+            <button class="tip-detail-btn" data-tip-id="tip3">자세히 보기 &rarr;</button>
+          </div>
+
+          <!-- Tip Card 4 -->
+          <div class="tip-card active" data-cat="respect">
+            <div class="tip-icon">🤝</div>
+            <h3>역할에 대한 예의와 감사</h3>
+            <p>밥을 지어준 부모님께 당연하다는 태도 대신 "오늘 밥 정말 맛있다! 고마워요"라고 말해주는 아주 사소한 배려가 화목의 초석입니다.</p>
+            <button class="tip-detail-btn" data-tip-id="tip4">자세히 보기 &rarr;</button>
+          </div>
+
+          <!-- Tip Card 5 -->
+          <div class="tip-card active" data-cat="resolve">
+            <div class="tip-icon">🧘</div>
+            <h3>감정이 고조될 땐 '타임아웃'</h3>
+            <p>다툼 직전 욱하는 기분이 들 때는 대화를 강행하지 말고 "우리 10분만 식히고 이야기하자"라며 심호흡 시간을 가져보세요.</p>
+            <button class="tip-detail-btn" data-tip-id="tip5">자세히 보기 &rarr;</button>
+          </div>
+
+          <!-- Tip Card 6 -->
+          <div class="tip-card active" data-cat="resolve">
+            <div class="tip-icon">❤️</div>
+            <h3>뒤끝 없는 화해를 위한 법칙</h3>
+            <p>화해할 때는 지나간 과거 일(몇 달 전 얘기 등)을 다시 꺼내지 마세요. 오직 지금 발생한 문제에 집중해 사과하고 조율하는 훈련이 필요합니다.</p>
+            <button class="tip-detail-btn" data-tip-id="tip6">자세히 보기 &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity Generator Section -->
+  <section id="generator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Play & Share</span>
+        <h2>가족 활동 추천기</h2>
+        <p>오늘 가족과 무엇을 해야 할지 고민된다면 룰렛을 돌려보세요! 소소하고 소중한 주말 계획을 제안해 드립니다.</p>
+      </div>
+
+      <div class="generator-box glass-panel">
+        <div class="wheel-container">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-outer" id="wheel">
+            <!-- Wheel segments generated in JS -->
+          </div>
+          <div class="wheel-center"></div>
+        </div>
+
+        <div class="generator-result">
+          <h3 id="generator-title">화목 룰렛을 돌려보세요!</h3>
+          <p id="generator-desc">아래의 추천 버튼을 눌러 행복한 활동 계획을 세워보세요.</p>
+        </div>
+
+        <button class="btn btn-primary" id="btn-spin">룰렛 돌리기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Harmony<span>Family</span></h3>
+          <p>작은 실천과 배려가 모여 따뜻하고 화목한 가정을 만듭니다. 오늘부터 우리가 먼저 사랑을 전해요.</p>
+        </div>
+        <div class="footer-links">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#test">화목도 자가진단</a></li>
+            <li><a href="#missions">일일 미션</a></li>
+            <li><a href="#gratitude">가족 감사 보드</a></li>
+            <li><a href="#tips">행복 꿀팁</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>관련 자료실</h4>
+          <ul>
+            <li><a href="https://www.kihasa.re.kr" target="_blank" rel="noopener noreferrer">한국보건사회연구원</a></li>
+            <li><a href="https://www.mogef.go.kr" target="_blank" rel="noopener noreferrer">여성가족부</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 하모니 패밀리. All rights reserved. 본 서비스는 개인의 로컬 스토리지에 데이터를 안전하게 저장합니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-icon" id="modal-icon-el">💬</div>
+      <h3 id="modal-title-el">꿀팁 제목</h3>
+      <div class="modal-body" id="modal-body-el">
+        꿀팁의 구체적인 가이드가 여기에 기재됩니다.
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
